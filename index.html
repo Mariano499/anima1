@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practico 1</title>
+    <style>
+
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+#colorChangingButton {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    color: white; 
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    background-color: #1e90ff;
+
+    transition: background-color 0.4s ease;
+}
+
+#colorChangingButton:hover {
+    opacity: 0.9;
+}
+
+    </style>
+</head>
+<body>
+
+    <button id="colorChangingButton">
+        Haz clic para cambiar mi color
+    </button>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+    const button = document.getElementById('colorChangingButton');
+
+    const colors = [
+        '#1e90ff', 
+        '#ff4500', 
+        '#3cb371',
+        '#8a2be2'
+    ];
+
+    let currentColorIndex = 0;
+
+    button.addEventListener('click', () => {
+        currentColorIndex++;
+
+        currentColorIndex = currentColorIndex % colors.length;
+
+        button.style.backgroundColor = colors[currentColorIndex];
+
+        console.log(`Color cambiado a: ${colors[currentColorIndex]}`);
+    });
+});
+
+    </script>
+    
+</body>
+</html>
